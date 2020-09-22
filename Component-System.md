@@ -40,4 +40,4 @@ pub fn update(allocator: *Allocator, component: *Component, gameObject: *GameObj
   std.debug.warn("Our variable is {}", .{data.myData});
 }
 ```
-Notice the use of `@intToPtr()`, it's because due to the fact that components need to be stored equal in a game object, they can't host a comptime value like a type, so you have to convert manually the address to a data struct (but hopefully as you saw, it's easy).
+Notice the use of `@intToPtr()`, it's because due to the fact that components need to be stored equal in a game object, they can't host a comptime value like a type (well they could, but that'd make the system more complex), so you have to convert manually the address to a data struct (but hopefully as you saw, it's easy).
