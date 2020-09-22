@@ -1,6 +1,6 @@
 You can create a component with that:
 ```zig
-pub fn update(allocator: *Allocator, gameObject: *GameObject, delta: f32) !void {
+pub fn update(allocator: *Allocator, component: *Component, gameObject: *GameObject, delta: f32) !void {
   std.debug.warn("Do camera movement and rotation here (using some global Input object)", .{});
 }
 
@@ -23,3 +23,20 @@ Then we create a component type, which is a `CameraController`, we set `struct {
 to say that the update function is the `update` we declared earlier.
 
 And then we can just create a new instance of the component for every game object we want to add it, we'll use the `new()` function, so with `CameraController` it'll give `CameraController.new()`
+
+To create a component with data it's as simple as:
+```zig
+const CameraControllerData = struct {
+  myData: u8
+};
+const CameraController = ComponentType(.CameraController, CameraControllerData, .{
+  .updateFn = update
+});
+```
+We declared the data struct as a separate declaraction in order to access it in our update function, which is also now updated to:
+```zig
+pub fn update(allocator: *Allocator, component: *Component, gameObject: *GameObject, delta: f32) !void {
+  const data = @intToPtr(*CameraControllerData, component.data)
+  std.debug.warn("Our variable is {}", .{data.myData});
+}
+```
