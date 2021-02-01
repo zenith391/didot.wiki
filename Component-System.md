@@ -1,3 +1,5 @@
+**NOTE: already outdated, to be updated**
+
 You can create a component with that:
 ```zig
 pub fn update(allocator: *Allocator, component: *Component, gameObject: *GameObject, delta: f32) !void {
